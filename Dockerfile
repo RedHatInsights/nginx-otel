@@ -13,8 +13,7 @@ COPY vendor/nginx/nginx-1.24.0.tar.gz /src/nginx-1.24.0.tar.gz
 
 # Hermetic (Konflux): source Hermeto env so dnf uses the prefetched local repos.
 RUN set -eux; \
-  if [ -f /cachi2/cachi2.env ]; then . /cachi2/cachi2.env; \
-  elif [ -f /cachi2/output/cachi2.env ]; then . /cachi2/output/cachi2.env; fi; \
+  if [ -f /prefetch/prefetch.env ]; then . /prefetch/prefetch.env; fi; \
   dnf install -y \
     cmake \
     vim-filesystem \
